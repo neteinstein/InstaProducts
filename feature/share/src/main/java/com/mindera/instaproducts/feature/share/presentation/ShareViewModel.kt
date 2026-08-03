@@ -1,0 +1,156 @@
+package com.mindera.instaproducts.feature.share.presentation
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.work.Data
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.mindera.instaproducts.core.instagramauth.domain.ObserveInstagramAuthStateUseCase
+import com.mindera.instaproducts.feature.share.domain.ParseSharedTextUseCase
+import com.mindera.instaproducts.feature.share.work.ProcessSharedUrlWorker
+import com.mindera.instaproducts.feature.share.work.toResolvedProducts
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
+
+/**
+ * Drives [ShareUiState] for the share flow. The actual download/OCR/product-identification
+ * pipeline runs inside
+ * [ProcessSharedUrlWorker], not here - this ViewModel only enqueues that work and observes it by
+ * its request id via [WorkManager.getWorkInfoByIdFlow]. This split means the pipeline keeps
+ * running (and the completion notification still fires) even if the process backgrounding the
+ * user just did to share a video kills this ViewModel entirely.
+ *
+ * Readiness (Gemini API key + runtime permissions) is no longer this ViewModel's concern - see
+ * `com.mindera.instaproducts.feature.permissions.presentation.rememberAppReadiness` -
+ * `MainActivity` only renders [ShareRoute] once that's already satisfied.
+ */
+class ShareViewModel(
+    private val context: Context,
+    private val parseSharedTextUseCase: ParseSharedTextUseCase,
+    private val observeInstagramAuthStateUseCase: ObserveInstagramAuthStateUseCase,
+) : ViewModel() {
+    private val _uiState = MutableStateFlow<ShareUiState>(ShareUiState.Idle)
+    val uiState: StateFlow<ShareUiState> = _uiState.asStateFlow()
+
+    /**
+     * `null` while the first read from `core:instagramauth` is still in flight, kept distinct
+     * from `false` for the same reason as `AppReadiness.hasGeminiApiKey`. Collected eagerly so
+     * [retryIfAuthRequiredPending] fires the moment the user logs back in via
+     * `feature:instagramauth`, even though [ShareRoute] isn't composed (and therefore isn't
+     * observing anything) while that login screen is on top.
+     */
+    val isInstagramAuthenticated: StateFlow<Boolean?> =
+        observeInstagramAuthStateUseCase()
+            .map { isAuthenticated -> isAuthenticated as Boolean? }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = null)
+
+    private var observerJob: Job? = null
+
+    init {
+        // ProcessSharedUrlWorker already cleared the stale session by the time uiState becomes
+        // AuthRequired (see its toFailureWorkData) - the moment a fresh one is saved, resume the
+        // exact URL that failed instead of leaving the user to re-share the same video by hand.
+        isInstagramAuthenticated
+            .filter { isAuthenticated -> isAuthenticated == true }
+            .onEach { retryIfAuthRequiredPending() }
+            .launchIn(viewModelScope)
+    }
+
+    fun onSharedTextReceived(sharedText: String) {
+        val parsed = parseSharedTextUseCase(sharedText)
+        if (parsed == null) {
+            _uiState.value = ShareUiState.Error("No video link was found in the shared text")
+            return
+        }
+        enqueueProcessing(parsed.url)
+    }
+
+    private fun retryIfAuthRequiredPending() {
+        val pending = _uiState.value
+        if (pending is ShareUiState.AuthRequired) {
+            enqueueProcessing(pending.url)
+        }
+    }
+
+    /** Re-runs the pipeline for [url] - the manual counterpart to [retryIfAuthRequiredPending],
+     * wired to the Retry button [ShareScreen] shows on [ShareUiState.NotFound]/[ShareUiState.Error],
+     * and to the "Not now" button on [ShareUiState.AuthRequired]. In that last case the stale
+     * session was already cleared by the time [ShareUiState.AuthRequired] was emitted (see
+     * `ProcessSharedUrlWorker.toFailureWorkData`), so this simply re-runs the download anonymously
+     * instead of reusing the rejected cookie - which succeeds whenever the failure wasn't actually
+     * a real login wall (e.g. Instagram's anonymous rate limiting reports wording that
+     * `ytDlpErrorToAppError` maps to the same [com.mindera.instaproducts.core.common.AppError.AuthenticationRequired]). */
+    fun retry(url: String) {
+        enqueueProcessing(url)
+    }
+
+    // A new share always wins over whatever the UI was showing for a previous one - each
+    // share still runs to completion as its own independent Worker (see
+    // ProcessSharedUrlWorker.enqueue), only the UI's attention moves to the latest request.
+    private fun enqueueProcessing(url: String) {
+        _uiState.value = ShareUiState.Processing(ProcessingStage.CHECKING_DESCRIPTION)
+        val request = ProcessSharedUrlWorker.enqueue(context, url)
+
+        observerJob?.cancel()
+        observerJob =
+            WorkManager.getInstance(context)
+                .getWorkInfoByIdFlow(request.id)
+                .filterNotNull()
+                .onEach { workInfo -> _uiState.value = workInfo.toUiState(url) }
+                .launchIn(viewModelScope)
+    }
+
+    // [url] comes from the enclosing enqueueProcessing call, not WorkInfo/outputData - it's the
+    // one piece every terminal state below needs in common to support a "retry" action, and it's
+    // already known here regardless of how the Worker reports its result.
+    private fun WorkInfo.toUiState(url: String): ShareUiState =
+        when (state) {
+            WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED, WorkInfo.State.RUNNING ->
+                ShareUiState.Processing(progress.toProcessingStage())
+            WorkInfo.State.SUCCEEDED -> outputData.toFoundUiState(url)
+            WorkInfo.State.FAILED -> outputData.toFailedUiState(url)
+            WorkInfo.State.CANCELLED -> ShareUiState.Error(message = "Processing was cancelled", url = url)
+        }
+
+    private fun Data.toProcessingStage(): ProcessingStage =
+        when (getString(ProcessSharedUrlWorker.KEY_STAGE)) {
+            ProcessSharedUrlWorker.STAGE_DOWNLOADING -> ProcessingStage.DOWNLOADING
+            ProcessSharedUrlWorker.STAGE_EXTRACTING_FRAMES -> ProcessingStage.EXTRACTING_FRAMES
+            ProcessSharedUrlWorker.STAGE_ANALYZING_FRAME -> ProcessingStage.ANALYZING_FRAME
+            ProcessSharedUrlWorker.STAGE_IDENTIFYING_PRODUCTS -> ProcessingStage.IDENTIFYING_PRODUCTS
+            else -> ProcessingStage.CHECKING_DESCRIPTION
+        }
+
+    private fun Data.toFoundUiState(url: String): ShareUiState {
+        val productsJson = getString(ProcessSharedUrlWorker.KEY_PRODUCTS_JSON)
+        val products = productsJson?.let { runCatching { it.toResolvedProducts() }.getOrNull() }
+        if (products.isNullOrEmpty()) {
+            return ShareUiState.Error(message = "Processing finished with an unexpected result", url = url)
+        }
+        return ShareUiState.Found(products = products)
+    }
+
+    private fun Data.toFailedUiState(url: String): ShareUiState {
+        val message = getString(ProcessSharedUrlWorker.KEY_ERROR_MESSAGE) ?: "Something went wrong"
+        val authUrl = getString(ProcessSharedUrlWorker.KEY_URL)
+        if (getBoolean(ProcessSharedUrlWorker.KEY_AUTH_REQUIRED, false) && authUrl != null) {
+            return ShareUiState.AuthRequired(message = message, url = authUrl)
+        }
+        val notFound = getBoolean(ProcessSharedUrlWorker.KEY_NOT_FOUND, false)
+        return if (notFound) {
+            ShareUiState.NotFound(message = message, url = url)
+        } else {
+            ShareUiState.Error(message = message, url = url)
+        }
+    }
+}

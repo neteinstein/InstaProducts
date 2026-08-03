@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_notification_channel_name">Processamento de produtos</string>
+    <string name="share_notification_processing_title">A procurar o produto…</string>
+    <string name="share_notification_found_title">Produto encontrado!</string>
+    <string name="share_notification_found_multiple_text">%1$s (+%2$d mais encontrados - abra o app para ver todos)</string>
+    <string name="share_notification_not_found_title">Nenhum produto compatível encontrado</string>
+    <string name="share_notification_failed_title">Algo deu errado</string>
+
+    <string name="share_idle_title">Partilhe um vídeo para encontrar o produto</string>
+    <string name="share_idle_subtitle">Partilhe um vídeo do Instagram ou TikTok com o InstaProducts e identificaremos o produto em destaque.</string>
+
+    <string name="share_stage_checking_description">Verificando a legenda…</string>
+    <string name="share_stage_downloading">Baixando vídeo…</string>
+    <string name="share_stage_extracting_frames">Extraindo quadros…</string>
+    <string name="share_stage_analyzing_frame">Lendo o texto na tela…</string>
+    <string name="share_stage_identifying_products">A identificar o produto…</string>
+    <string name="share_processing_background_hint">Pode sair deste ecrã ou voltar à app - o InstaProducts continua a trabalhar em segundo plano e avisa-o assim que encontrar o produto.</string>
+
+    <string name="share_found_open_product">Abrir produto</string>
+    <string name="share_found_title">Produto encontrado!</string>
+    <string name="share_found_multiple_title">%1$d produtos encontrados!</string>
+    <string name="share_found_multiple_subtitle">Toque no que pretende para o abrir no site do retalhista.</string>
+    <string name="share_not_found_title">Nenhum produto compatível encontrado</string>
+    <string name="share_error_title">Algo deu errado</string>
+    <string name="share_retry_button">Tentar novamente</string>
+
+    <string name="share_settings_button">Configurações</string>
+    <string name="share_history_button">Histórico</string>
+    <string name="share_warning_instagram_not_connected">Ligue a sua conta do Instagram para melhorar as hipóteses de descarregar um vídeo partilhado.</string>
+    <string name="share_warning_connect_instagram">Conectar Instagram</string>
+
+    <string name="share_auth_required_title">Login do Instagram necessário</string>
+    <string name="share_auth_required_login">Fazer login no Instagram</string>
+    <string name="share_auth_required_dismiss">Agora não</string>
+
+    <!-- Rotating "what it's doing" flavor lines shown under the stage label while processing,
+         cycled every FLAVOR_LINE_INTERVAL_MS in ShareScreen's FlavorLine composable. -->
+    <string-array name="share_flavor_lines_checking_description">
+        <item>À procura de pistas na legenda…</item>
+        <item>A verificar se quem publicou já nomeou o produto…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_downloading">
+        <item>Baixando o vídeo…</item>
+        <item>Reduzindo para o menor tamanho que ainda fica nítido…</item>
+        <item>Quase lá…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_extracting_frames">
+        <item>Dividindo o vídeo em quadros…</item>
+        <item>Capturando os quadros-chave…</item>
+        <item>Escolhendo os quadros que valem uma olhada mais atenta…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_analyzing_frame">
+        <item>A ler cada rótulo, embalagem e legenda à vista…</item>
+        <item>A analisar o texto no ecrã…</item>
+        <item>A ensinar os píxeis a ler…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_identifying_products">
+        <item>A perguntar ao Gemini que produto é este…</item>
+        <item>A ordenar as correspondências mais prováveis…</item>
+        <item>A cruzar produtos com Marks and Spencer, Sainsburys e Waitrose…</item>
+    </string-array>
+</resources>

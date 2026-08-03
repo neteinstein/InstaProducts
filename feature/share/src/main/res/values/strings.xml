@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_notification_channel_name">Product processing</string>
+    <string name="share_notification_processing_title">Finding the product…</string>
+    <string name="share_notification_found_title">Product found!</string>
+    <string name="share_notification_found_multiple_text">%1$s (+%2$d more found - open the app to see all)</string>
+    <string name="share_notification_not_found_title">No supported product found</string>
+    <string name="share_notification_failed_title">Something went wrong</string>
+
+    <string name="share_idle_title">Share a video to find its product</string>
+    <string name="share_idle_subtitle">Share an Instagram or TikTok video with InstaProducts and we\'ll identify the featured product.</string>
+
+    <string name="share_stage_checking_description">Checking the caption…</string>
+    <string name="share_stage_downloading">Downloading video…</string>
+    <string name="share_stage_extracting_frames">Extracting frames…</string>
+    <string name="share_stage_analyzing_frame">Reading on-screen text…</string>
+    <string name="share_stage_identifying_products">Identifying the product…</string>
+    <string name="share_processing_background_hint">You can leave this screen or go back to the app - InstaProducts keeps working in the background and will notify you the moment it finds the product.</string>
+
+    <string name="share_found_open_product">Open product</string>
+    <string name="share_found_title">Product found!</string>
+    <string name="share_found_multiple_title">%1$d products found!</string>
+    <string name="share_found_multiple_subtitle">Tap the one you want to open it on the retailer site.</string>
+    <string name="share_not_found_title">No supported product found</string>
+    <string name="share_error_title">Something went wrong</string>
+    <string name="share_retry_button">Try again</string>
+
+    <string name="share_settings_button">Settings</string>
+    <string name="share_history_button">History</string>
+    <string name="share_warning_instagram_not_connected">Connect your Instagram account to improve the chances of downloading a shared video.</string>
+    <string name="share_warning_connect_instagram">Connect Instagram</string>
+
+    <string name="share_auth_required_title">Instagram login needed</string>
+    <string name="share_auth_required_login">Log in to Instagram</string>
+    <string name="share_auth_required_dismiss">Not now</string>
+
+    <!-- Rotating "what it's doing" flavor lines shown under the stage label while processing,
+         cycled every FLAVOR_LINE_INTERVAL_MS in ShareScreen's FlavorLine composable. -->
+    <string-array name="share_flavor_lines_checking_description">
+        <item>Skimming the caption for clues…</item>
+        <item>Checking if the poster already named the product…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_downloading">
+        <item>Grabbing the video…</item>
+        <item>Pulling it down at the smallest size that still reads clearly…</item>
+        <item>Almost got it…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_extracting_frames">
+        <item>Slicing the video into frames…</item>
+        <item>Snapshotting the keyframes…</item>
+        <item>Picking out the frames worth a closer look…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_analyzing_frame">
+        <item>Reading every label, pack shot and caption in sight…</item>
+        <item>Squinting at on-screen text…</item>
+        <item>Teaching pixels to spell…</item>
+    </string-array>
+    <string-array name="share_flavor_lines_identifying_products">
+        <item>Asking Gemini which product this is…</item>
+        <item>Ranking the most likely matches…</item>
+        <item>Matching products to Marks and Spencer, Sainsburys and Waitrose…</item>
+    </string-array>
+</resources>

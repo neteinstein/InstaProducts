@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permissions_headline">Do vídeo partilhado ao produto, automaticamente</string>
+    <string name="permissions_subtitle">O InstaProducts descarrega o vídeo que partilha, lê a legenda e o texto no ecrã, pergunta ao Gemini que produto aparece e abre a página do retalhista correspondente - tudo no seu dispositivo.</string>
+    <string name="permissions_section_title">Antes de começar, o InstaProducts precisa de:</string>
+
+    <string name="permissions_api_key_title">Chave de API do Gemini</string>
+    <string name="permissions_api_key_explanation">O InstaProducts envia a legenda e o texto no ecrã do vídeo para o modelo Gemini da Google, para descobrir que produto compatível ele mostra. É necessária uma chave gratuita do Google AI Studio para essa consulta funcionar.</string>
+    <string name="permissions_api_key_status_added">Adicionada</string>
+    <string name="permissions_api_key_status_missing">Não adicionada</string>
+    <string name="permissions_api_key_cta">Adicionar chave de API</string>
+
+    <string name="permissions_notifications_title">Notificações</string>
+    <string name="permissions_notifications_explanation">Encontrar um produto pode demorar um pouco, especialmente logo após partilhar um vídeo. O InstaProducts avisa-o assim que terminar, para não precisar de manter a app aberta à espera.</string>
+    <string name="permissions_generic_title">Permissão necessária</string>
+    <string name="permissions_generic_explanation">Esta permissão é necessária para o InstaProducts funcionar corretamente.</string>
+
+    <string name="permissions_status_granted">Concedida</string>
+    <string name="permissions_status_not_granted">Não concedida</string>
+    <string name="permissions_status_blocked">Bloqueada</string>
+    <string name="permissions_grant_cta">Conceder permissão</string>
+    <string name="permissions_open_app_settings_cta">Abrir Configurações do app</string>
+</resources>

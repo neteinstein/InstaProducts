@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="instagram_login_title">Conectar Instagram</string>
+    <string name="instagram_login_back">Voltar</string>
+    <string name="instagram_login_explanation">Inicie sessão no Instagram para que o InstaProducts consiga descarregar vídeos com mais fiabilidade. O InstaProducts guarda apenas a sua sessão, nunca a sua palavra-passe.</string>
+    <string name="instagram_login_cookie_hint">Se um aviso de cookies estiver a bloquear a página abaixo, toque em Aceitar cookies para o dispensar e continuar.</string>
+    <string name="instagram_login_accept_cookies">Aceitar cookies</string>
+</resources>

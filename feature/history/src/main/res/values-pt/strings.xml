@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Histórico</string>
+    <string name="history_back">Voltar</string>
+    <string name="history_empty">Ainda não há nada aqui. Compartilhe um vídeo do Instagram ou TikTok para começar.</string>
+    <string name="history_open_video">Abrir vídeo</string>
+    <string name="history_open_product">Abrir produto</string>
+    <string name="history_no_product_found">Nenhum produto compatível encontrado</string>
+    <string name="history_more_products">+%1$d mais</string>
+</resources>
