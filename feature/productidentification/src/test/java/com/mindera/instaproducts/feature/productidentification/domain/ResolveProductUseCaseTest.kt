@@ -22,9 +22,9 @@ class ResolveProductUseCaseTest {
     private val sampleProducts =
         listOf(
             ResolvedProduct(
-                name = "Plant Kitchen Cookie Dough",
-                retailer = ProductRetailer.MARKS_AND_SPENCER,
-                url = "https://www.marksandspencer.com/l/search/?q=Plant+Kitchen+Cookie+Dough",
+                name = "Sainsbury's Cookie Dough",
+                retailer = ProductRetailer.SAINSBURYS,
+                url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Cookie+Dough",
             ),
         )
 

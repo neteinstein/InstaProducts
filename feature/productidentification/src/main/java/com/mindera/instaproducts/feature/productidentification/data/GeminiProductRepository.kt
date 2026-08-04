@@ -66,17 +66,22 @@ class GeminiProductRepository(
 
     private fun buildPrompt(text: String): String =
         "These are the caption and on-screen text from a video that talks about one or more " +
-            "products sold by M&S, Sainsbury's, or Waitrose. From this text, identify every " +
-            "distinct product the video is likely recommending or showing, ordered from most to " +
-            "least likely to be the video's main subject. Only include products from those three " +
-            "retailers. If the retailer is unclear, or the product appears to be from another " +
-            "retailer, omit it. Return ONLY a JSON array (no markdown code fences, no " +
-            "explanation), where each element is an object with exactly two fields: \"name\" " +
-            "(the shopper-facing product name, including variant/size when known) and " +
-            "\"retailer\" (one of: \"marks_and_spencer\", \"sainsburys\", \"waitrose\"). " +
-            "Example: [{\"name\":\"Collection Belgian Chocolate Salted Caramel Sauce\",\"retailer\":\"marks_and_spencer\"}]. " +
-            "If you cannot identify any supported product from the text, return an empty JSON " +
-            "array: []\n\n" +
+            "products. From this text, identify every distinct product the video is likely " +
+            "recommending or showing, ordered from most to least likely to be the video's main " +
+            "subject. Sainsbury's is the only preferred retailer, so for every product apply this " +
+            "rule: (1) if the product (or an equivalent, e.g. its Sainsbury's own-brand " +
+            "alternative) is sold by Sainsbury's, use that Sainsbury's product's name and set " +
+            "\"retailer\" to \"sainsburys\"; (2) only if the product is not something Sainsbury's " +
+            "would plausibly stock (e.g. electronics, homeware, toys, tools, clothing or other " +
+            "general merchandise rather than groceries/household essentials), identify the " +
+            "closest equivalent product sold by Argos instead and set \"retailer\" to \"argos\". " +
+            "Never omit a product just because the exact branded item isn't sold by Sainsbury's - " +
+            "always substitute the closest Sainsbury's or Argos equivalent. Return ONLY a JSON " +
+            "array (no markdown code fences, no explanation), where each element is an object " +
+            "with exactly two fields: \"name\" (the shopper-facing product name, including " +
+            "variant/size when known) and \"retailer\" (one of: \"sainsburys\", \"argos\"). " +
+            "Example: [{\"name\":\"Taste the Difference Belgian Chocolate Salted Caramel Sauce\",\"retailer\":\"sainsburys\"}]. " +
+            "If you cannot identify any product from the text, return an empty JSON array: []\n\n" +
             text.take(MAX_INPUT_CHARS)
 
     private fun buildRequestBody(prompt: String): String =

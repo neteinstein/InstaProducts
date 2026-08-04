@@ -4,11 +4,12 @@
 
 InstaProducts receives a shared Instagram Reel or TikTok link from the OS share sheet, downloads
 the video on-device, extracts on-screen text with OCR, combines it with the caption, and asks
-Gemini Flash to identify the product or products being featured. The app only returns products
-that belong to Marks & Spencer, Sainsbury's, or Waitrose, then opens the selected product on the
-retailer's website using universal `https` links that can deep-link into the retailer app when the
-device supports it. The whole pipeline (download -> frame extraction -> OCR -> product
-identification) runs on-device; there is no backend server.
+Gemini Flash to identify the product or products being featured. Sainsbury's is the only preferred
+retailer: the app maps every identified product to its closest Sainsbury's equivalent, and only
+falls back to Argos when the product isn't something Sainsbury's would plausibly stock. It then
+opens the selected product on the retailer's website using universal `https` links that can
+deep-link into the retailer app when the device supports it. The whole pipeline (download -> frame
+extraction -> OCR -> product identification) runs on-device; there is no backend server.
 
 ## Architecture
 
@@ -65,8 +66,8 @@ commented out there is not compiled, tested, or linted.
 - **Frame extraction**: `MediaMetadataRetriever` with `OPTION_CLOSEST_SYNC` and
   `getScaledFrameAtTime`
 - **OCR / entity extraction**: Google ML Kit, on-device
-- **Product identification**: Gemini Flash REST API, returning ranked products limited to
-  Marks & Spencer, Sainsbury's, and Waitrose
+- **Product identification**: Gemini Flash REST API, returning ranked products mapped to
+  Sainsbury's, falling back to Argos only when Sainsbury's doesn't sell an equivalent
 - **Retailer opening**: universal retailer `https` search URLs built from the identified product
   and retailer
 - **Background processing**: `WorkManager` `CoroutineWorker`

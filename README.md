@@ -9,7 +9,7 @@ on the retailer's website.
 ## What it supports
 
 - **Sources**: Instagram and TikTok share links
-- **Retailers**: Marks & Spencer, Sainsbury's, Waitrose
+- **Retailers**: Sainsbury's (preferred), with Argos as a fallback for products Sainsbury's doesn't sell
 - **Results**: single or multiple ranked products
 - **Opening behavior**: retailer `https` links that can fall through to the retailer app when the
   device supports it

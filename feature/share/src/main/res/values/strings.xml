@@ -58,6 +58,6 @@
     <string-array name="share_flavor_lines_identifying_products">
         <item>Asking Gemini which product this is…</item>
         <item>Ranking the most likely matches…</item>
-        <item>Matching products to Marks and Spencer, Sainsburys and Waitrose…</item>
+        <item>Matching products to Sainsburys (or a similar Argos product)…</item>
     </string-array>
 </resources>

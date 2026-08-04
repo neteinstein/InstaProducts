@@ -90,8 +90,8 @@ class ProcessSharedUrlUseCaseTest {
                 listOf(
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
-                        retailer = ProductRetailer.MARKS_AND_SPENCER,
-                        url = "https://www.marksandspencer.com/l/search/?q=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        retailer = ProductRetailer.SAINSBURYS,
+                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
                     ),
                 ),
             ),
@@ -124,8 +124,8 @@ class ProcessSharedUrlUseCaseTest {
                 listOf(
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
-                        retailer = ProductRetailer.MARKS_AND_SPENCER,
-                        url = "https://www.marksandspencer.com/l/search/?q=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        retailer = ProductRetailer.SAINSBURYS,
+                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
                     ),
                 )
             val (useCase, _, _) =
@@ -147,8 +147,8 @@ class ProcessSharedUrlUseCaseTest {
                 listOf(
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
-                        retailer = ProductRetailer.MARKS_AND_SPENCER,
-                        url = "https://www.marksandspencer.com/l/search/?q=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        retailer = ProductRetailer.SAINSBURYS,
+                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
                     ),
                     ResolvedProduct(
                         name = "Taste the Difference Garlic Bread",
@@ -177,21 +177,21 @@ class ProcessSharedUrlUseCaseTest {
                 listOf(
                     ResolvedProduct(
                         name = "No.1 Pistachio Gelato",
-                        retailer = ProductRetailer.WAITROSE,
-                        url = "https://www.waitrose.com/ecom/search?query=No.1+Pistachio+Gelato",
+                        retailer = ProductRetailer.ARGOS,
+                        url = "https://www.argos.co.uk/search/No.1+Pistachio+Gelato/",
                     ),
                 )
             val (useCase, productRepository, _) =
                 useCaseFor(
                     frameText = "No.1 pistachio gelato",
-                    descriptionResult = Result.success("Waitrose freezer find"),
+                    descriptionResult = Result.success("Argos freezer find"),
                     productResult = Result.success(products),
                 )
 
             useCase("https://instagram.com/reel/abc").toList()
 
             val textSent = productRepository.lastTextReceived.orEmpty()
-            assertTrue("Caption should be in sent text", "Waitrose freezer find" in textSent)
+            assertTrue("Caption should be in sent text", "Argos freezer find" in textSent)
             assertTrue("Frame OCR should be in sent text", "No.1 pistachio gelato" in textSent)
         }
 

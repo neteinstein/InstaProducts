@@ -16,9 +16,8 @@ class BuildProductUrlUseCase {
 
         val encodedQuery = URLEncoder.encode(productName.trim(), "UTF-8")
         return when (retailer) {
-            ProductRetailer.MARKS_AND_SPENCER -> "https://www.marksandspencer.com/l/search/?q=$encodedQuery"
             ProductRetailer.SAINSBURYS -> "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=$encodedQuery"
-            ProductRetailer.WAITROSE -> "https://www.waitrose.com/ecom/search?query=$encodedQuery"
+            ProductRetailer.ARGOS -> "https://www.argos.co.uk/search/$encodedQuery/"
         }
     }
 }
