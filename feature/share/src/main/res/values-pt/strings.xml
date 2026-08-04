@@ -58,6 +58,6 @@
     <string-array name="share_flavor_lines_identifying_products">
         <item>A perguntar ao Gemini que produto é este…</item>
         <item>A ordenar as correspondências mais prováveis…</item>
-        <item>A cruzar produtos com Marks and Spencer, Sainsburys e Waitrose…</item>
+        <item>A cruzar produtos com a Sainsburys (ou um produto semelhante da Argos)…</item>
     </string-array>
 </resources>

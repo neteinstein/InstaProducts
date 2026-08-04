@@ -1,15 +1,16 @@
 package com.mindera.instaproducts.feature.maps.domain
 
 /**
- * The only supported retailers for this product-identification flow.
+ * The only supported retailers for this product-identification flow. Sainsbury's is the preferred
+ * retailer for every product; Argos is used only as a fallback when a product (or a close
+ * equivalent) isn't sold by Sainsbury's.
  */
 enum class ProductRetailer(
     val apiValue: String,
     val displayName: String,
 ) {
-    MARKS_AND_SPENCER(apiValue = "marks_and_spencer", displayName = "M&S"),
     SAINSBURYS(apiValue = "sainsburys", displayName = "Sainsbury's"),
-    WAITROSE(apiValue = "waitrose", displayName = "Waitrose"),
+    ARGOS(apiValue = "argos", displayName = "Argos"),
     ;
 
     companion object {

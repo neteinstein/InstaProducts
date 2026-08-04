@@ -56,9 +56,9 @@ class DataStoreHistoryRepositoryTest {
             val products =
                 listOf(
                     HistoryProduct(
-                        name = "Plant Kitchen Cookie Dough",
-                        retailer = "M&S",
-                        url = "https://www.marksandspencer.com/l/search/?q=Plant+Kitchen+Cookie+Dough",
+                        name = "Cookie Dough",
+                        retailer = "Sainsbury's",
+                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Cookie+Dough",
                     ),
                 )
 
