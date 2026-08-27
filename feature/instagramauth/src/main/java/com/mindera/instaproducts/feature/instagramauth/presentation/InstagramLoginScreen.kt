@@ -3,6 +3,7 @@ package com.mindera.instaproducts.feature.instagramauth.presentation
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
@@ -37,7 +38,9 @@ import com.mindera.instaproducts.core.designsystem.component.WarningBanner
 import com.mindera.instaproducts.feature.instagramauth.R
 import org.koin.androidx.compose.koinViewModel
 
-private const val INSTAGRAM_LOGIN_URL = "https://www.instagram.com/accounts/login/"
+// The /accounts/login/?next=/ form skips Instagram's cookie-consent landing page on many
+// WebView builds where the bare /accounts/login/ URL triggers an invisible blocking dialog.
+private const val INSTAGRAM_LOGIN_URL = "https://www.instagram.com/accounts/login/?next=/"
 private const val SESSION_COOKIE_MARKER = "sessionid="
 
 // Instagram's WebView experience degrades noticeably under the WebView's default user agent
@@ -197,8 +200,16 @@ fun InstagramLoginScreen(
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
                             settings.userAgentString = MOBILE_LOGIN_USER_AGENT
+                            // Required for Instagram's responsive layout to render correctly;
+                            // without these the page may paint a desktop or blank view.
+                            settings.loadWithOverviewMode = true
+                            settings.useWideViewPort = true
                             CookieManager.getInstance().setAcceptCookie(true)
                             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                            // Without a WebChromeClient, JS alert/confirm/prompt calls and
+                            // some rendering progress callbacks are silently dropped, which
+                            // can leave certain Instagram page flows stuck or blank.
+                            webChromeClient = WebChromeClient()
 
                             var cookieCaptured = false
                             webViewClient =
