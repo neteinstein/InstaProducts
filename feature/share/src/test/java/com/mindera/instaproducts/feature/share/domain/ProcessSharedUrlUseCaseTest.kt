@@ -83,6 +83,9 @@ private class FakeProductRepository(
 }
 
 class ProcessSharedUrlUseCaseTest {
+    private val sainsburysCaramelSauceUrl =
+        "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce"
+
     private fun useCaseFor(
         frameText: String,
         productResult: Result<List<ResolvedProduct>> =
@@ -91,7 +94,7 @@ class ProcessSharedUrlUseCaseTest {
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
                         retailer = ProductRetailer.SAINSBURYS,
-                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        url = sainsburysCaramelSauceUrl,
                     ),
                 ),
             ),
@@ -125,7 +128,7 @@ class ProcessSharedUrlUseCaseTest {
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
                         retailer = ProductRetailer.SAINSBURYS,
-                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        url = sainsburysCaramelSauceUrl,
                     ),
                 )
             val (useCase, _, _) =
@@ -148,7 +151,7 @@ class ProcessSharedUrlUseCaseTest {
                     ResolvedProduct(
                         name = "Collection Belgian Chocolate Salted Caramel Sauce",
                         retailer = ProductRetailer.SAINSBURYS,
-                        url = "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Collection+Belgian+Chocolate+Salted+Caramel+Sauce",
+                        url = sainsburysCaramelSauceUrl,
                     ),
                     ResolvedProduct(
                         name = "Taste the Difference Garlic Bread",
