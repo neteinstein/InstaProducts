@@ -12,7 +12,7 @@ class BuildProductUrlUseCaseTest {
         val url = useCase(ProductRetailer.SAINSBURYS, "Taste the Difference pizza")
 
         assertEquals(
-            "https://www.sainsburys.co.uk/shop/gb/groceries/search?query=Taste+the+Difference+pizza",
+            "https://www.sainsburys.co.uk/gol-ui/SearchResults/Taste+the+Difference+pizza",
             url,
         )
     }
