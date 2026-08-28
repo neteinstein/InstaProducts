@@ -18,12 +18,12 @@ class GitHubUpdateRepositoryTest {
             """
             {
               "tag_name": "v1.0.16",
-              "html_url": "https://github.com/Mindera/InstaProducts/releases/tag/v1.0.16",
+              "html_url": "https://github.com/neteinstein/InstaProducts/releases/tag/v1.0.16",
               "assets": [
                 {
                   "name": "InstaProducts_version1_0_16.apk",
                   "content_type": "application/vnd.android.package-archive",
-                  "browser_download_url": "https://github.com/Mindera/InstaProducts/releases/download/v1.0.16/InstaProducts_version1_0_16.apk"
+                  "browser_download_url": "https://github.com/neteinstein/InstaProducts/releases/download/v1.0.16/InstaProducts_version1_0_16.apk"
                 }
               ]
             }
@@ -33,7 +33,7 @@ class GitHubUpdateRepositoryTest {
 
         assertEquals("1.0.16", update.versionName)
         assertEquals(
-            "https://github.com/Mindera/InstaProducts/releases/download/v1.0.16/InstaProducts_version1_0_16.apk",
+            "https://github.com/neteinstein/InstaProducts/releases/download/v1.0.16/InstaProducts_version1_0_16.apk",
             update.apkDownloadUrl,
         )
     }

@@ -19,7 +19,7 @@ import java.net.URL
 
 /**
  * [UpdateRepository] backed by the public GitHub Releases REST API for this project's own repo
- * (`Mindera/InstaProducts`) - see `.github/workflows/release.yml` for how each release and its APK
+ * (`neteinstein/InstaProducts`) - see `.github/workflows/release.yml` for how each release and its APK
  * asset are produced. Uses the same raw [java.net.HttpURLConnection] + Android's built-in
  * [org.json] approach as `feature:productidentification`'s `GeminiProductRepository` - no additional SDK
  * dependency.
@@ -125,7 +125,7 @@ class GitHubUpdateRepository(
         }
 
     private companion object {
-        const val LATEST_RELEASE_URL = "https://api.github.com/repos/Mindera/InstaProducts/releases/latest"
+        const val LATEST_RELEASE_URL = "https://api.github.com/repos/neteinstein/InstaProducts/releases/latest"
         const val UPDATE_CACHE_DIR_NAME = "updates"
     }
 }
