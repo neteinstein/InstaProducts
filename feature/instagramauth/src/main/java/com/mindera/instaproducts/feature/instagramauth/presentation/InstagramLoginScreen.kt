@@ -3,6 +3,7 @@ package com.mindera.instaproducts.feature.instagramauth.presentation
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
@@ -37,6 +38,11 @@ import com.mindera.instaproducts.core.designsystem.component.WarningBanner
 import com.mindera.instaproducts.feature.instagramauth.R
 import org.koin.androidx.compose.koinViewModel
 
+// Instagram login URL. The bare /accounts/login/ path is used; adding query parameters like
+// ?next=/ causes Instagram to serve its full React SPA, which renders blank on many WebView
+// builds because the sandboxed WebView process cannot access GPU render nodes (confirmed via
+// MESA errors in logcat). The bare URL gets the same SPA now (Instagram no longer serves a
+// legacy page to non-Chrome UAs), but with fewer redirect hops.
 private const val INSTAGRAM_LOGIN_URL = "https://www.instagram.com/accounts/login/"
 private const val SESSION_COOKIE_MARKER = "sessionid="
 
@@ -53,9 +59,15 @@ private const val SESSION_COOKIE_MARKER = "sessionid="
 // an embedded WebView - makes Instagram fall back to its simpler, legacy-browser-compatible login
 // page, which renders correctly and exposes the same real login form (same backend, same
 // `sessionid` cookie on success).
+//
+// UPDATE: Instagram now serves the full React SPA to *all* visitors regardless of the Chrome
+// token, so the legacy-page fallback no longer applies. We now use a modern Chrome UA so
+// Instagram's React bundle receives the correct browser hints, and work around the blank-render
+// bug by forcing the WebView onto its own hardware GPU layer (see setLayerType below) so it
+// composites independently from Compose's render tree.
 private const val MOBILE_LOGIN_USER_AGENT =
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Version/4.0 Mobile Safari/537.36"
+        "Chrome/120.0.0.0 Mobile Safari/537.36"
 
 // Instagram shows a cookie-consent dialog before the login form on first visit. On the WebView
 // builds this app has been tested against, that dialog's own content (its buttons and text) never
@@ -89,6 +101,11 @@ private const val AUTO_ACCEPT_COOKIES_SCRIPT =
             return false;
         }
         if (tryAccept()) return;
+        // Guard: document.documentElement may be null when this script is injected very early
+        // (e.g. from onPageStarted before the new document is committed). MutationObserver
+        // throws a TypeError in that case - skip the observer; the onPageFinished injection
+        // will retry once the document is fully ready.
+        if (!document.documentElement) return;
         var observer = new MutationObserver(function() {
             if (tryAccept()) observer.disconnect();
         });
@@ -197,8 +214,22 @@ fun InstagramLoginScreen(
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
                             settings.userAgentString = MOBILE_LOGIN_USER_AGENT
+                            // Required for Instagram's responsive layout to render correctly;
+                            // without these the page may paint a desktop or blank view.
+                            settings.loadWithOverviewMode = true
+                            settings.useWideViewPort = true
                             CookieManager.getInstance().setAcceptCookie(true)
                             CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                            // Without a WebChromeClient, JS alert/confirm/prompt calls and
+                            // some rendering progress callbacks are silently dropped, which
+                            // can leave certain Instagram page flows stuck or blank.
+                            webChromeClient = WebChromeClient()
+                            // Instagram's React SPA renders blank when the WebView shares
+                            // Compose's GPU render tree (the DOM/CSSOM/layout are all correct
+                            // but Blink never rasterizes any pixels). Forcing the WebView onto
+                            // its own hardware layer lets it composite independently and fixes
+                            // the blank-screen on affected WebView builds.
+                            setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
 
                             var cookieCaptured = false
                             webViewClient =
