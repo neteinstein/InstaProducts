@@ -154,12 +154,16 @@ prompts the user to log in and automatically retries the same video once a fresh
 
 ## Documentation
 
-Update `README.md` and this file whenever a change affects:
+Update `TECH.md` and this file whenever a change affects:
 
 - the module list or dependency graph
 - the tech stack
 - the development workflow
 - the core product-identification flow or supported retailers
+
+Update `README.md` (and its screenshots in `docs/screenshots/`) when a change affects what users
+see or do: features, setup steps, supported retailers, or screens. Keep implementation details in
+`TECH.md`.
 
 Stale docs are worse than no docs.
 
